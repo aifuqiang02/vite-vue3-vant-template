@@ -24,7 +24,8 @@ const handleSubmit = async () => {
   try {
     await authStore.signIn(form)
     showSuccessToast('登录成功')
-    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : authStore.redirectAfterLogin
+    const redirect =
+      typeof route.query.redirect === 'string' ? route.query.redirect : authStore.redirectAfterLogin
     await router.push(redirect)
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '登录失败'
@@ -37,7 +38,12 @@ const handleSubmit = async () => {
   <DefaultLayout title="移动端登录" description="Mock 环境可直接用 admin 或 editor 登录。">
     <van-form class="mobile-block" @submit="handleSubmit">
       <van-cell-group inset>
-        <van-field v-model="form.username" name="username" label="账号" placeholder="admin / editor" />
+        <van-field
+          v-model="form.username"
+          name="username"
+          label="账号"
+          placeholder="admin / editor"
+        />
         <van-field
           v-model="form.password"
           name="password"

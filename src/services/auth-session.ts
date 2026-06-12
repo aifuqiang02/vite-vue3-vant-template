@@ -4,9 +4,11 @@ import { readStorage, writeStorage } from '@/utils/storage'
 
 export const getStoredAccessToken = () => localStorage.getItem(AUTH_STORAGE_KEYS.accessToken) || ''
 
-export const getStoredRefreshToken = () => localStorage.getItem(AUTH_STORAGE_KEYS.refreshToken) || ''
+export const getStoredRefreshToken = () =>
+  localStorage.getItem(AUTH_STORAGE_KEYS.refreshToken) || ''
 
-export const getStoredProfile = () => readStorage<UserProfile | null>(AUTH_STORAGE_KEYS.profile, null)
+export const getStoredProfile = () =>
+  readStorage<UserProfile | null>(AUTH_STORAGE_KEYS.profile, null)
 
 export const persistSession = (payload: LoginResponse) => {
   localStorage.setItem(AUTH_STORAGE_KEYS.accessToken, payload.accessToken)

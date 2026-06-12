@@ -29,8 +29,14 @@ const handleToast = () => {
 </script>
 
 <template>
-  <DefaultLayout title="移动端底座" description="适合作为 H5、企业微信、公众号或混合容器项目的起点。">
-    <van-notice-bar left-icon="volume-o" text="已接入 Vant 4，全局主题、登录态和权限路由可直接复用。" />
+  <DefaultLayout
+    title="移动端底座"
+    description="适合作为 H5、企业微信、公众号或混合容器项目的起点。"
+  >
+    <van-notice-bar
+      left-icon="volume-o"
+      text="已接入 Vant 4，全局主题、登录态和权限路由可直接复用。"
+    />
 
     <van-cell-group inset class="mobile-block">
       <van-cell
@@ -50,12 +56,16 @@ const handleToast = () => {
 
     <van-card class="mobile-block" title="主题与登录状态" desc="保留了底座里的主题切换和权限体系。">
       <template #tags>
-        <van-tag plain type="primary">{{ authStore.isAuthenticated ? '已登录' : '未登录' }}</van-tag>
+        <van-tag plain type="primary">{{
+          authStore.isAuthenticated ? '已登录' : '未登录'
+        }}</van-tag>
         <van-tag plain type="success">{{ authStore.roles.join(', ') || 'guest' }}</van-tag>
       </template>
       <template #footer>
         <van-space>
-          <van-button size="small" type="primary" @click="toggleTheme">{{ nextThemeLabel }}</van-button>
+          <van-button size="small" type="primary" @click="toggleTheme">{{
+            nextThemeLabel
+          }}</van-button>
           <van-button size="small" plain to="/dashboard">进入工作台</van-button>
         </van-space>
       </template>
